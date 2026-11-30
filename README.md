@@ -18,6 +18,7 @@ example `hubspot__contact`.
 | `hubspot:note` | create, update, search note engagements |
 | `hubspot:meeting` | create, get, update meeting engagements |
 | `hubspot:createTask` | create a task engagement |
+| `hubspot:task` | search a contact's open tasks, mark a task as done |
 | `hubspot:sendEmail` | send a one-to-one email through HubSpot |
 | `hubspot:getCompany` | look a company up by name or domain |
 | `hubspot:file` | upload a generated file to HubSpot Files, or find the PDF attached to a contact |
