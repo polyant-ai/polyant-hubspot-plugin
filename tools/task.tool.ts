@@ -18,18 +18,23 @@ const TASK_PROPERTIES = [
 
 /** HubSpot stores the task body as HTML; the model reads plain text. */
 function htmlToText(html: string): string {
-  return html
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/?(p|div|li|h[1-6])\b[^>]*>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
+  // Entities are decoded first and tags are stripped until none is left, so a decoded
+  // entity can never rebuild a tag in the returned text.
+  let text = html
     .replace(/&nbsp;/g, " ")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, "&")
-    .replace(/\n{2,}/g, "\n")
-    .trim();
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/?(p|div|li|h[1-6])\b[^>]*>/gi, "\n");
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text.replace(/\n{2,}/g, "\n").trim();
 }
 
 export default defineTool({
